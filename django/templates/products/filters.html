@@ -1,0 +1,135 @@
+<ul class="list-group">
+    <li class="list-group-item">
+        <h2>Типы</h2>
+        {% for filter in filters.productType %}
+            <div class="form-check">
+                <input type="checkbox"
+                       class="form-check-input"
+                       name="productType"
+                       value="{{ filter.id }}"
+                       id="productType_{{ filter.id }}"
+                       {% if filter.id|stringformat:"s" in selected_filters.productType %}checked{% endif %}
+                >
+                <label class="form-check-label" for="productType_{{ filter.id }}">
+                    {{ filter.name }}
+                </label>
+            </div>
+        {% endfor %}
+    </li>
+    <li class="list-group-item">
+        <label for="doubleSlider" class="form-label fs-1 mb-4">Мощность (кВт)</label>
+        <div class="d-flex align-items-center">
+            <input type="text" id="minValue" class="form-control text-center me-2" style="width: 60px"
+                   value="{{ selected_filters.power_min }}" readonly>
+            <div class="range-slider flex-grow-1 position-relative">
+                <div class="range-slider-progress"></div>
+                <input type="range" class="form-range" id="doubleSlider1"
+                       min="{{ filters.power.min }}" max="{{ filters.power.max }}"
+                       name="power_min"
+                       value="{{ selected_filters.power_min }}">
+                <input type="range" class="form-range" id="doubleSlider2"
+                       min="{{ filters.power.min }}" max="{{ filters.power.max }}"
+                       name="power_max"
+                       value="{{ selected_filters.power_max }}">
+            </div>
+            <input type="text" id="maxValue" class="form-control text-center ms-2" style="width: 60px"
+                   value="{{ selected_filters.power_max }}" readonly>
+        </div>
+    </li>
+    <li class="list-group-item">
+        <h2>Исполнение</h2>
+        {% for filter in filters.version %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="version"
+                       value="{{ filter.id }}"
+                       id="version_{{ filter.id }}"
+                       {% if filter.id|stringformat:"s" in selected_filters.version %}checked{% endif %}
+                >
+                <label class="form-check-label" for="version_{{ filter.id }}">
+                    {{ filter.name }}
+                </label>
+            </div>
+        {% endfor %}
+    </li>
+    <li class="list-group-item">
+        <h2>Тип зарядки</h2>
+        {% for filter in filters.chargeType %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="chargeType"
+                       value="{{ filter.id }}"
+                       id="chargeType_{{ filter.id }}"
+                       {% if filter.id|stringformat:"s" in selected_filters.chargeType %}checked{% endif %}
+                >
+                <label class="form-check-label" for="chargeType_{{ filter.id }}">
+                    {{ filter.name }}
+                </label>
+            </div>
+        {% endfor %}
+    </li>
+    <li class="list-group-item">
+        <h2>Коннектор</h2>
+        {% for filter in filters.connector %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="connector"
+                       value="{{ filter.id }}"
+                       id="connector_{{ filter.id }}"
+                       {% if filter.id|stringformat:"s" in selected_filters.connector %}checked{% endif %}
+                >
+                <label class="form-check-label" for="connector_{{ filter.id }}">
+                    {{ filter.name }}
+                </label>
+            </div>
+        {% endfor %}
+    </li>
+    <li class="list-group-item">
+        <h2>Заряжает одновременно электромобилей</h2>
+        {% for filter in filters.multicharge %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="multicharge"
+                       value="{{ filter.multicharge }}"
+                       id="multicharge_{{ filter.multicharge }}"
+                       {% if filter.multicharge|stringformat:"s" in selected_filters.multicharge %}checked{% endif %}
+                >
+                <label class="form-check-label" for="multicharge_{{ filter.multicharge }}">
+                    {{ filter.multicharge }}
+                </label>
+            </div>
+        {% endfor %}
+    </li>
+    <li class="list-group-item">
+        <h2>Сетевой интерфейс</h2>
+        {% for filter in filters.networkInterface %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="networkInterface"
+                       value="{{ filter.id }}"
+                       id="networkInterface_{{ filter.id }}"
+                       {% if filter.id|stringformat:"s" in selected_filters.networkInterface %}checked{% endif %}
+                >
+                <label class="form-check-label" for="networkInterface_{{ filter.id }}">
+                    {{ filter.name }}
+                </label>
+            </div>
+        {% endfor %}
+    </li>
+    <li class="list-group-item">
+        <h2>Вид системы заземления</h2>
+        {% for filter in filters.groundSystem %}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       name="groundSystem"
+                       value="{{ filter.id }}"
+                       id="groundSystem_{{ filter.id }}"
+                       {% if filter.id|stringformat:"s" in selected_filters.groundSystem %}checked{% endif %}
+                >
+                <label class="form-check-label" for="groundSystem_{{ filter.id }}">
+                    {{ filter.name }}
+                </label>
+            </div>
+        {% endfor %}
+    </li>
+</ul>

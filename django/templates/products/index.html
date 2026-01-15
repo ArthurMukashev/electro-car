@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}LOCALHOST - Зарядная станция{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h1>Зарядные станции(ЭЗС) от E-PROM</h1>
+        </div>
+        <div class="col-4 col-md-12 col-xl-4 col-sm-12 mb-md-3">
+            {% include 'products/filters.html' %}
+        </div>
+        <div class="col-8 col-md-12 col-xl-8 col-sm-12">
+            <div class="row">
+                {% for product in products %}
+                    {% include 'products/card.html' %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load static %}
+<header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+    <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+        <img width="30" class="img-fluid" src="{% static 'icons/logo_6.png' %}" alt="...">
+        <span class="fs-4">{{ APP_NAME }}</span>
+    </a>
+    <ul class="nav nav-pills">
+        <li class="nav-item">
+            <a href="{% url 'products:index' %}" class="nav-link" aria-current="page">Каталог</a>
+        </li>
+        {% if request.user.is_authenticated %}
+            <li class="nav-item">
+                <a href="{% url 'admin:index' %}" class="nav-link">Администрирование</a>
+            </li>
+        {% endif %}
+        <li class="nav-item"><a href="tel:{{ CONTACT_PHONE_TEL }}" class="nav-link">{{ CONTACT_PHONE }}</a></li>
+        <li class="nav-item">
+            <a
+                    target="_blank"
+                    href="mailto:{{ CONTACT_EMAIL }}?subject=Добрый день, я хочу установить зарядную станцию"
+                    class="nav-link"><i class="bi bi-mailbox"></i>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a target="_blank" href="https://wa.me/{{ CONTACT_PHONE_TEL }}" class="nav-link">
+                <i class="bi bi-whatsapp"></i>
+            </a>
+        </li>
+    </ul>
+</header>

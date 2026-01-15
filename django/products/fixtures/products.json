@@ -1,0 +1,198 @@
+[
+  {
+    "model": "products.producttype",
+    "pk": 1,
+    "fields": {
+      "name": "Для Дома"
+    }
+  },
+  {
+    "model": "products.producttype",
+    "pk": 2,
+    "fields": {
+      "name": "Для Офиса"
+    }
+  },
+  {
+    "model": "products.producttype",
+    "pk": 3,
+    "fields": {
+      "name": "Для Бизнеса"
+    }
+  },
+  {
+    "model": "products.productcolor",
+    "pk": 1,
+    "fields": {
+      "name": "Черный ABS"
+    }
+  },
+  {
+    "model": "products.version",
+    "pk": 1,
+    "fields": {
+      "name": "Навесное"
+    }
+  },
+  {
+    "model": "products.version",
+    "pk": 2,
+    "fields": {
+      "name": "Напольное"
+    }
+  },
+  {
+    "model": "products.chargetype",
+    "pk": 1,
+    "fields": {
+      "name": "Медленная AC"
+    }
+  },
+  {
+    "model": "products.chargetype",
+    "pk": 2,
+    "fields": {
+      "name": "Быстрая DC"
+    }
+  },
+  {
+    "model": "products.connector",
+    "pk": 1,
+    "fields": {
+      "name": "Type-1"
+    }
+  },
+  {
+    "model": "products.connector",
+    "pk": 2,
+    "fields": {
+      "name": "Type-2"
+    }
+  },
+  {
+    "model": "products.connector",
+    "pk": 3,
+    "fields": {
+      "name": "GB/T"
+    }
+  },
+  {
+    "model": "products.connector",
+    "pk": 4,
+    "fields": {
+      "name": "CCS2"
+    }
+  },
+  {
+    "model": "products.connector",
+    "pk": 5,
+    "fields": {
+      "name": "CHAdeMO"
+    }
+  },
+  {
+    "model": "products.networkinterface",
+    "pk": 1,
+    "fields": {
+      "name": "Ethernet"
+    }
+  },
+  {
+    "model": "products.networkinterface",
+    "pk": 2,
+    "fields": {
+      "name": "3G/4G"
+    }
+  },
+  {
+    "model": "products.groundsystem",
+    "pk": 1,
+    "fields": {
+      "name": "TN-S"
+    }
+  },
+  {
+    "model": "products.groundsystem",
+    "pk": 2,
+    "fields": {
+      "name": "TN-C-S"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 1,
+    "fields": {
+      "name": "Сверхкомпактный размер"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 2,
+    "fields": {
+      "name": "Собственный контроллер"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 3,
+    "fields": {
+      "name": "Привлекательная цена (зарядная станция по цене смартфона)"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 4,
+    "fields": {
+      "name": "Максимальная адапцация для широких продаж в частный сектор"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 5,
+    "fields": {
+      "name": "Выделенный продукт для реализации только через Дилеров"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 6,
+    "fields": {
+      "name": "Компактные размеры"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 7,
+    "fields": {
+      "name": "Собственные контроллеры"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 8,
+    "fields": {
+      "name": "Оплата через мобильное приложение"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 9,
+    "fields": {
+      "name": "Возможность изготовления по индивидуальным требованиям заказчика"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 10,
+    "fields": {
+      "name": "Дистанционное управление, мониторинг, обновление ПО"
+    }
+  },
+  {
+    "model": "products.productpreference",
+    "pk": 11,
+    "fields": {
+      "name": "Оптимальное решение для ЖК, паркингов, ТК и ТРК, городских локаций"
+    }
+  }
+]

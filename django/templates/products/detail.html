@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <div class="px-4 py-5 my-5">
+        {% if errors %}
+            <div class="alert alert-danger">
+                <ul>
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if success %}
+            <div class="alert alert-success">
+                <ul>
+                    {% for good in success %}
+                        <li>{{ good }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <div class="row mb-4">
+            <div class="col">
+                <h1 class="display-5 fw-bold text-body-emphasis">{{ product.name }}</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Главная</a></li>
+                        <li class="breadcrumb-item"><a href="/">Зарядные станции</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col">
+                <p class="text-end">
+                    <span class="badge bg-danger">
+                        {% for productType in product.types.values_list %}
+                            {{ productType.1 }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </span>
+                </p>
+                <div id="carouselExample" class="carousel slide">
+                    <div class="carousel-inner">
+                        {% if product.main_image %}
+                            {% for image in images %}
+                                {{ image.is_main }}
+                                <div class="carousel-item {% if image.is_main %}active{% endif %}">
+                                    <img src="{{ image.image.url }}" class="d-block w-100" alt="...">
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущий</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующий</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        {% if connectors %}
+                            <h5>Коннектор</h5>
+                            <div class="mb-3">
+                                <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                                    {% for connector in connectors %}
+                                        <input type="radio" class="btn-check" name="connector_radio"
+                                               id="connector_radio_{{ forloop.counter0 }}" autocomplete="off"
+                                               {% if forloop.first %}checked{% endif %}>
+                                        <label class="btn btn-outline-primary"
+                                               for="connector_radio_{{ forloop.counter0 }}">
+                                            {{ connector }}
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if colors %}
+                            <h5>Расцветка</h5>
+                            <div class="mb-3">
+                                <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                                    {% for color in colors %}
+                                        <input type="radio" class="btn-check" name="color_radio"
+                                               id="color_radio_{{ forloop.counter0 }}" autocomplete="off"
+                                               {% if forloop.first %}checked{% endif %}>
+                                        <label class="btn btn-outline-primary" for="color_radio_{{ forloop.counter0 }}">
+                                            {{ color }}
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <p>Артикул: {{ product.article }}</p>
+
+                        <div class="text-center">
+                            <h5>{{ product.price }} &#8381;</h5>
+                            <p class="text-center">Заказать по телефону:</p>
+                            <a class="btn btn-secondary w-100" href="tel:{{ CONTACT_PHONE_TEL }}">{{ CONTACT_PHONE }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1>Преимущества: {{ product.name }}</h1>
+            </div>
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            {% for preference in preferences %}
+                                <div class="col-4">
+                                    <p class="d-flex">
+                                        <span class="badge rounded-pill">&#10004;</span>
+                                        <span>{{ preference }}</span>
+                                    </p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+
+                <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                        <button class="nav-link active" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseExample" aria-expanded="true" aria-controls="collapseExample">
+                            Описание
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="collapse show" id="collapseExample">
+                    <div class="card card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <p class="pb-3">{{ product.description }}</p>
+                            </div>
+                            <div class="col-12 py-3 border-bottom border-top">
+                                <a href="#" class="text-secondary text-decoration-none">
+                                    Мощность - {{ product.power }} кВт
+                                </a>
+                            </div>
+                            {% for property in properties %}
+                                {% if property.value %}
+                                    <div class="col-6 py-3">
+                                        <a href="#" class="text-secondary text-decoration-none d-flex
+                                        justify-content-between">
+                                            <span>{{ property.name }}</span>
+                                            <span>{{ property.value }}</span>
+                                        </a>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if connected_products %}
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h1>С этим товаром берут</h1>
+                    {% for product in connected_products %}
+                        {% include 'products/card.html' %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="row mb-4">
+            <h1 class="text-center">Закажите обратный звонок</h1>
+            <div class="col-12">
+                <div class="card card-body w-50 m-auto">
+                    <form method="post" action="{% url 'products:telegram' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <div class="form-floating mb-4">
+                            <input type="text" name="username" class="form-control" id="floatingInput"
+                                   placeholder="Ваше имя" required>
+                            <label for="floatingInput">Ваше Имя</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input type="text" name="phone" class="form-control" id="floatingPassword"
+                                   placeholder="Номер телефона" required>
+                            <label for="floatingPassword">Номер телефона</label>
+                        </div>
+                        <div class="form-floating mb-4 text-center">
+                            <p>Нажимая на кнопку <b>Заказать консультацию</b> я даю согласие
+                                <a target="_blank" class="text-decoration-none text-primary"
+                                   href="{% url 'products:privacy' %}">на обработку персональных данных</a>
+                            </p>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">Заказать консультацию</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

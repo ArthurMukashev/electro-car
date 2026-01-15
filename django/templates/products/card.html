@@ -1,0 +1,27 @@
+<div class="col-4 col-md-6 mb-md-3">
+    <div class="card">
+        <div class="card-body">
+            <p class="text-end">
+                <span class="badge bg-danger">
+                {% for productType in product.types.values_list %}
+                    {{ productType.1 }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+                </span>
+            </p>
+
+            {% if product.main_image %}
+                <img class="card-img-top mb-3" src="{{ product.main_image.image.url }}" alt="...">
+            {% endif %}
+
+            <h5 class="card-title">{{ product.name }}</h5>
+            {% for connector in product.connectors.values_list %}
+                <span class="badge bg-secondary">{{ connector.1 }}</span>
+            {% endfor %}
+
+            <div class="my-3 text-center">
+                <h5>{{ product.price }} &#8381;</h5>
+                <a class="btn w-100 btn-primary" href="/{{ product.slug }}">Перейти</a>
+            </div>
+        </div>
+    </div>
+</div>

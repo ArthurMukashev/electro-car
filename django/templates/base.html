@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'icons/logo_6.png' %}">
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body class="container">
+<script src="{% static 'js/jquery-3.6.4.js' %}"></script>
+<script src="{% static 'js/jquery.mask.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+{% include 'header.html' %}
+<main>
+    {% block content %}{% endblock %}
+</main>
+{% include 'footer.html' %}
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
